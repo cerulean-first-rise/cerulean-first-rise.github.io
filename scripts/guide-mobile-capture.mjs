@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs/promises';
 const root='https://cerulean-first-rise.github.io/';
 await fs.mkdir('captures',{recursive:true});
-const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+const browser=await chromium.launch({...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),headless:true,args:['--no-sandbox']});
 const ctx=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,acceptDownloads:true,locale:'ja-JP',colorScheme:'light'});
 let face=await ctx.newPage(), novel=await ctx.newPage();
 for (const p of [face,novel]) {p.setDefaultTimeout(25000);p.on('pageerror',e=>console.log('pageerror',String(e)));}

@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   capture:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -14,14 +14,14 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-save playwright@1.58.2
-      - run: npx playwright install chromium
+      - run: if ! command -v google-chrome; then npx playwright install chromium; fi
       - name: Ensure Japanese fonts
         run: |
           if ! fc-list :lang=ja | grep -q .; then
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends fonts-noto-cjk
           fi
-      - run: node scripts/guide-mobile-capture.mjs
+      - run: CHROME_PATH="$(command -v google-chrome || true)" node scripts/guide-mobile-capture.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
