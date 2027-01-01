@@ -9,3 +9,9 @@
 .screen figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--muted);font-size:12px;line-height:1.6;margin-top:7px}
 .screen figcaption a{flex-shrink:0;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:730px){.steps .screen{width:calc(100% + 39px);margin-left:-39px}.screen figcaption{font-size:12px}}
+
+/* Full mobile viewport captures. No clipping or desktop-sized UI. */
+.mobile-screen{max-width:390px;margin-inline:auto}
+.mobile-shot{display:block;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#f4f4ef}
+.mobile-shot img{display:block;width:100%;height:auto}
+@media(max-width:730px){.steps .mobile-screen{margin-left:-39px;width:calc(100% + 39px);max-width:390px}}
