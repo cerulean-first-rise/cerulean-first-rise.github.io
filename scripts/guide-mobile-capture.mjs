@@ -31,11 +31,11 @@ try{
  // Keep the selected expression and character, not a generated mock-up.
  await face.locator('#name').fill('レオン');
  await face.evaluate(()=>window.scrollTo(0,0)); await shot(face,'face-character');
- await cat('前髪'); await move(face,face.locator('#editPage h2'),55); await shot(face,'face-hair');
+ await cat('前髪'); await move(face,face.getByRole('heading',{name:'パーツ選択',exact:true}),55); await shot(face,'face-hair');
  await move(face,face.locator('#colors'),70); await shot(face,'face-colors');
  await move(face,face.locator('#stage'),55); await shot(face,'face-preview');
  await face.locator('#saveChar').click(); await move(face,face.locator('#saveChar'),100); await shot(face,'face-save');
- await face.locator('#tabBatch').click(); await move(face,face.locator('#batchPage h2'),55); await shot(face,'face-expression');
+ await face.locator('#tabBatch').click(); await move(face,face.getByRole('heading',{name:'表情シートを作る',exact:true}),55); await shot(face,'face-expression');
  // Preset selects the first eight mouths. Keep one eye+brow combination and 4x2 sheet.
  await face.locator('#cols').selectOption('4'); await face.locator('#rows').selectOption('2');
  await move(face,face.getByRole('heading',{name:'出力形式',exact:true}),55); await shot(face,'face-output');
