@@ -15,3 +15,5 @@
 .mobile-shot{display:block;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#f4f4ef}
 .mobile-shot img{display:block;width:100%;height:auto}
 @media(max-width:730px){.steps .mobile-screen{margin-left:-39px;width:calc(100% + 39px);max-width:390px}}
+
+.privacy-guide-link{font-weight:700;text-decoration:underline;text-underline-offset:4px}
