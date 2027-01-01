@@ -15,9 +15,9 @@ const choose=async(name,id)=>{await cat(name);await face.locator('#parts button[
 try{
  await face.goto(root+'face-workshop/',{waitUntil:'domcontentloaded'});
  await face.locator('#gender').waitFor({state:'visible',timeout:120000});
- await face.waitForFunction(()=>!document.querySelector('#gender').disabled,{timeout:120000});
+ await face.waitForFunction(()=>!document.querySelector('#gender').disabled,null,{timeout:120000});
  await face.locator('#gender').selectOption('Male');
- await face.waitForFunction(()=>!document.querySelector('#gender').disabled && document.querySelector('#gender').value==='Male',{timeout:120000});
+ await face.waitForFunction(()=>!document.querySelector('#gender').disabled && document.querySelector('#gender').value==='Male',null,{timeout:120000});
  await face.locator('#name').fill('レオン');
  await choose('前髪',5);
  await choose('目',2);
